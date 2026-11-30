@@ -1,0 +1,348 @@
+{
+  "model": "Systran/faster-whisper-medium.en",
+  "language": "en",
+  "baseUrl": "http://localhost:8000",
+  "pooledWer": 0.04086021505376344,
+  "records": [
+    {
+      "scenarioId": "AMBIGUOUS-01",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "When I change a customer\u0027s currency from euro to dollars, their old invoices still show euros. I\u0027m not sure if that\u0027s wrong or if it\u0027s meant to work like that, because maybe finance wants old invoices to stay as they are. But somebody should probably look at it.",
+      "wer": {
+        "referenceWords": 48,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 1,
+        "rate": 0.020833333333333332
+      },
+      "durationMs": 8284,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "AMBIGUOUS-02",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "When I\u0027m reviewing orders, I can\u0027t filter them by customer country. I need to see only orders from the particular country because right now I have to go through the full list manually.",
+      "wer": {
+        "referenceWords": 33,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 1,
+        "rate": 0.030303030303030304
+      },
+      "durationMs": 6920,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "BUG-01",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "Hi, I found a bug in the CSV export. I\u0027m on ledgerly version 3.8.2 using Chrome 126 on Windows 11. I open the invoice list, filter by status overdue, which shows 12 invoices, and then click Export CSV. The file downloads, but it only contains the header row. No invoices at all. What I expect is a file with those 12 overdue invoices. If I export without the filter, it works fine.",
+      "wer": {
+        "referenceWords": 72,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 2,
+        "rate": 0.027777777777777776
+      },
+      "durationMs": 13291,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "BUG-02",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "There is a problem when saving invoices. If I open an existing invoice, clear the date field and press save, the whole editor just closes and all of my unsaved changes are gone. It happens every time I try it.",
+      "wer": {
+        "referenceWords": 39,
+        "substitutions": 1,
+        "deletions": 1,
+        "insertions": 2,
+        "errors": 4,
+        "rate": 0.10256410256410256
+      },
+      "durationMs": 7040,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "BUG-03",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "The revenue chart on the dashboard is broken. It just shows nothing.",
+      "wer": {
+        "referenceWords": 12,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 0,
+        "rate": 0
+      },
+      "durationMs": 5562,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "BUG-04",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "Some of our customers are getting the payment reminder emailed twice. Not all of them, just some. And I can\u0027t see a pattern. The reminder should go out once, three days before the due date. This is on the production system and it started after the update last week.",
+      "wer": {
+        "referenceWords": 49,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 1,
+        "rate": 0.02040816326530612
+      },
+      "durationMs": 7756,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "BUG-05",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "There is a bug on the checkout page. When I select PayPal is the payment method, I click continue. The page shows a 500 error. I tested it in Chrome on Windows 11. The expected behavior is that I should be redirected to PayPal to complete the payment.",
+      "wer": {
+        "referenceWords": 48,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 2,
+        "rate": 0.041666666666666664
+      },
+      "durationMs": 7566,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "BUG-06",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "Login isn\u0027t working on Android. I tried several times this morning and couldn\u0027t get in.",
+      "wer": {
+        "referenceWords": 15,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 0,
+        "rate": 0
+      },
+      "durationMs": 5808,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "BUG-07",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "I found an issue with the customer profile. Open a customer, go to addresses, add a new shipping address, select Germany as the country and save it. The new address appears correctly, but after refreshing the page, the country changes back to the United States. It should stay Germany.",
+      "wer": {
+        "referenceWords": 49,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 0,
+        "rate": 0
+      },
+      "durationMs": 7418,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "BUG-08",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "The user API returns 403 forbidden when I call get slash API slash users slash 123 with a read-only administrator account. The same request works with a full administrator account. I tested this in the version 2.4.1. I expected both administrator roles to have access to that endpoint.",
+      "wer": {
+        "referenceWords": 48,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 1,
+        "errors": 3,
+        "rate": 0.0625
+      },
+      "durationMs": 7697,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "BUG-09",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "Notifications don\u0027t work.",
+      "wer": {
+        "referenceWords": 3,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 0,
+        "rate": 0
+      },
+      "durationMs": 5260,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "FEATURE-01",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "I\u0027d like to request a bulk action for marking invoices as paid. Right now, our accountants mark them one by one after every bank import, and it takes ages. Here\u0027s what I would want. In the invoice list, there are checkboxes, so you can select several invoices. As soon as at least one is selected, a button called Mark as paid appears. Clicking it opens a confirmation dialog that shows how many invoices will be changed. The paid date is set to today by default and invoices that are already paid are skipped, not changed.",
+      "wer": {
+        "referenceWords": 94,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 1,
+        "errors": 2,
+        "rate": 0.02127659574468085
+      },
+      "durationMs": 13855,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "FEATURE-02",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "Feature idea. A dark mode for leisurely. A lot of us work late in the evening and the white screen is hard on the eyes. I think there should be a switch in the user menu to turn dark mode on and off, and the app should remember my choice the next time I log in.",
+      "wer": {
+        "referenceWords": 56,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 1,
+        "rate": 0.017857142857142856
+      },
+      "durationMs": 7928,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "FEATURE-03",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "So, our customers keep asking whether we could make their invoices more customizable. They want them to feel like their own brand, you know? I\u0027m not sure exactly what that should look like, but it would be good to look into it.",
+      "wer": {
+        "referenceWords": 43,
+        "substitutions": 1,
+        "deletions": 1,
+        "insertions": 0,
+        "errors": 2,
+        "rate": 0.046511627906976744
+      },
+      "durationMs": 7449,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "FEATURE-04",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "I\u0027d like users to be able to save multiple delivery addresses in their profile at the moment they have to replace the existing address. They should be able to add several addresses and select one as the default address during checkout.",
+      "wer": {
+        "referenceWords": 41,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 0,
+        "rate": 0
+      },
+      "durationMs": 6822,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "FEATURE-05",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "It would be nice if we had some way of exporting search results, so users could work with them outside the system.",
+      "wer": {
+        "referenceWords": 22,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 0,
+        "rate": 0
+      },
+      "durationMs": 5895,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "MIXED-01",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "Two things about the invoice PDF. First, there is a bug. When an invoice has more than 20 line items, the last line item is cut off in the PDF. I made one with 25 items, downloaded the PDF, and the 25th item was missing. All items should be in there, of course. Second, and this is more of a wish, it would be nice to have a custom footer note on invoices, like a thank you message or bank details.",
+      "wer": {
+        "referenceWords": 82,
+        "substitutions": 4,
+        "deletions": 2,
+        "insertions": 1,
+        "errors": 7,
+        "rate": 0.08536585365853659
+      },
+      "durationMs": 12625,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "MIXED-02",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "The reports page takes about 15 seconds to load for me, which feels too slow. Also, it would be useful if we could download the report as Excel.",
+      "wer": {
+        "referenceWords": 28,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 1,
+        "rate": 0.03571428571428571
+      },
+      "durationMs": 6441,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "NOISY-01",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "Okay, so, um, I was working on On Tuesday No, no, wait Wednesday, it was Wednesday and I tried to find an invoice You know the way I always do in the search box on the invoice list. And I typed the full invoice number like INB-0042. And it found nothing, like nothing, which is weird because if I search by customer\u0027s name, it works completely fine. This is in ledgerly 3.8. Oh, no, sorry, 3.9. Yes. And I\u0027m using Firefox. Anyway, I will expect it to just show that invoice. Yeah. Sorry, that was a bit long.",
+      "wer": {
+        "referenceWords": 97,
+        "substitutions": 2,
+        "deletions": 3,
+        "insertions": 5,
+        "errors": 10,
+        "rate": 0.10309278350515463
+      },
+      "durationMs": 19527,
+      "transcribed": true
+    },
+    {
+      "scenarioId": "NOISY-02",
+      "recorded": true,
+      "errorCode": null,
+      "errorDetail": null,
+      "transcript": "Hey, I just noticed something weird while testing so I was looking at the search page and basically Whenever I type something and then change the sort order the search results disappear I refreshed and read again and got the same thing. I\u0027m using edge right now. That\u0027s pretty much it",
+      "wer": {
+        "referenceWords": 51,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "errors": 1,
+        "rate": 0.0196078431372549
+      },
+      "durationMs": 7750,
+      "transcribed": true
+    }
+  ]
+}

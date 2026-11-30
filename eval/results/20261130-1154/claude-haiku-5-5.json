@@ -1,0 +1,2627 @@
+{
+  "model": "claude-haiku-5-5",
+  "provider": "Claude",
+  "info": {
+    "scenarioVersion": "eval-scenarios-v1",
+    "scenarioHash": "f45ede88ee18bf1aedff889db894536c5f116dd91cc7ff9c0d5a4f5176a1f8fa",
+    "promptHash": "a03cbb8f5caae2ff95df26bd7187145c5e1299aac79b92008ea99bbd2ee94ba9",
+    "gitCommit": "edae2bf",
+    "gitDirty": false,
+    "startedAt": "2026-11-30T11:54:03.7269588+02:00"
+  },
+  "records": [
+    {
+      "scenarioId": "AMBIGUOUS-01",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Old invoices still show euro after customer currency changed to dollars",
+        "description": "After a customer\u0027s currency is changed from euro to dollars, their existing invoices still display euros. The reporter is unsure whether this is wrong or intended, since finance may want old invoices to stay as they were.",
+        "bug": {
+          "stepsToReproduce": [
+            "Change a customer\u0027s currency from euro to dollars"
+          ],
+          "actualResult": "Existing invoices for the customer still show euros.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": null,
+            "question": "Is this a bug, or is it intended that old invoices keep their original currency? Finance may want them unchanged."
+          },
+          {
+            "field": "bug.expectedResult",
+            "question": "What should the old invoices show after the currency change?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which system, version, or environment was this seen in?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 4628,
+      "inputTokens": 2621,
+      "outputTokens": 793,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "AMBIGUOUS-01",
+      "run": 2,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Old invoices keep euro currency after customer currency is changed to dollars",
+        "description": "After a customer\u0027s currency is changed from euro to dollars, their existing invoices still show euros. The reporter is unsure whether this is a bug or intended behaviour, since finance may want old invoices to remain unchanged.",
+        "bug": {
+          "stepsToReproduce": [
+            "Change a customer\u0027s currency from euro to dollars"
+          ],
+          "actualResult": "Old invoices for the customer still show euros.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.expectedResult",
+            "question": "What should the old invoices show after the customer\u0027s currency is changed?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which system, version or environment was this observed in?"
+          },
+          {
+            "field": null,
+            "question": "Is this a bug, or is it intended that old invoices keep their original currency? Finance may want old invoices unchanged."
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 3551,
+      "inputTokens": 2621,
+      "outputTokens": 634,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "AMBIGUOUS-01",
+      "run": 3,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Old invoices still show euros after customer currency is changed to dollars",
+        "description": "When a customer\u0027s currency is changed from euro to dollars, their existing invoices still display euros. The reporter is unsure whether this is incorrect or intended, since finance may want old invoices to remain unchanged.",
+        "bug": {
+          "stepsToReproduce": [
+            "Change a customer\u0027s currency from euro to dollars",
+            "Open the customer\u0027s old invoices"
+          ],
+          "actualResult": "Old invoices still show euros.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.expectedResult",
+            "question": "Should old invoices show dollars after the currency change, or should they keep euros as they were?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which environment or version of the system did this happen in?"
+          },
+          {
+            "field": null,
+            "question": "Is this a bug or intended behaviour that finance wants, so that old invoices keep their original currency?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 3701,
+      "inputTokens": 2621,
+      "outputTokens": 686,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "AMBIGUOUS-01",
+      "run": 4,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Old invoices still show euro after customer currency changed to dollars",
+        "description": "When a customer\u0027s currency is changed from euro to dollars, their existing invoices still show euros. The reporter is unsure whether this is wrong or intended, since finance may want old invoices to stay unchanged.",
+        "bug": {
+          "stepsToReproduce": [
+            "Change a customer\u0027s currency from euro to dollars",
+            "Open the customer\u0027s existing invoices"
+          ],
+          "actualResult": "Old invoices still show euros.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.expectedResult",
+            "question": "What should the old invoices show after the currency change?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "In which system, version or environment was this observed?"
+          },
+          {
+            "field": null,
+            "question": "Is this a bug or intended behaviour? The reporter said finance may want old invoices to keep their original currency. Should this be a Feature request instead?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 3522,
+      "inputTokens": 2621,
+      "outputTokens": 640,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "AMBIGUOUS-02",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Filter orders by customer country",
+        "description": "When reviewing orders, the reporter cannot filter them by customer country and must go through the full list manually. They need to see only orders from a particular country.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Reviewing orders and needing to see only orders from a particular customer country, instead of going through the full list manually.",
+          "proposedBehavior": "Allow filtering the order list by customer country so only orders from a selected country are shown.",
+          "acceptanceCriteria": [
+            "The order list offers a filter by customer country.",
+            "Selecting a country shows only orders from that customer country."
+          ]
+        },
+        "missingInformation": [
+          {
+            "field": "feature.acceptanceCriteria",
+            "question": "Should the country filter be a single selection or allow multiple countries at once?"
+          },
+          {
+            "field": null,
+            "question": "Where in the product should the country filter appear, and is the customer\u0027s country taken from the shipping or billing address?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2602,
+      "inputTokens": 2588,
+      "outputTokens": 309,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "AMBIGUOUS-02",
+      "run": 2,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Filter orders by customer country",
+        "description": "When reviewing orders, the user cannot filter them by customer country and must scan the full list manually. They need to see only orders from a particular country.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Reviewing orders and needing to see only orders from a particular customer country instead of going through the full list manually.",
+          "proposedBehavior": "Allow filtering the order list by customer country so only orders from a selected country are shown.",
+          "acceptanceCriteria": [
+            "The order list can be filtered by customer country.",
+            "When a country is selected, only orders from that country are shown."
+          ]
+        },
+        "missingInformation": [
+          {
+            "field": "feature.acceptanceCriteria",
+            "question": "Is there anything else that would show the filter works, such as how the country is chosen or whether multiple countries can be selected?"
+          },
+          {
+            "field": null,
+            "question": "Should the filter be available only on the order review screen, or elsewhere in the orders section too?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2458,
+      "inputTokens": 2588,
+      "outputTokens": 316,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "AMBIGUOUS-02",
+      "run": 3,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Filter orders by customer country",
+        "description": "When reviewing orders, the reporter cannot filter them by customer country and must scan the full list manually. They want to see only orders from a particular country.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Reviewing orders and needing to see only orders from a particular customer country, instead of going through the full list manually.",
+          "proposedBehavior": "Allow filtering the order list by customer country so that only orders from a selected country are shown.",
+          "acceptanceCriteria": [
+            "The order list can be filtered by customer country."
+          ]
+        },
+        "missingInformation": [
+          {
+            "field": "feature.acceptanceCriteria",
+            "question": "What would show the feature works? For example, which filter control should appear and what should the list show after selecting a country?"
+          },
+          {
+            "field": null,
+            "question": "Should the filter allow selecting one country at a time, or several countries at once?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2353,
+      "inputTokens": 2588,
+      "outputTokens": 292,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "AMBIGUOUS-02",
+      "run": 4,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Filter orders by customer country",
+        "description": "When reviewing orders, the user cannot filter them by customer country and must go through the full list manually. They need to see only orders from a particular country.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Reviewing orders and needing to see only orders from a particular customer country, instead of checking the full list manually.",
+          "proposedBehavior": "Allow filtering the order list by customer country so only orders from the selected country are shown.",
+          "acceptanceCriteria": [
+            "The order list offers a filter by customer country.",
+            "Selecting a country shows only orders whose customer is in that country."
+          ]
+        },
+        "missingInformation": [
+          {
+            "field": "feature.acceptanceCriteria",
+            "question": "Is there anything else that would show the country filter works, such as clearing the filter to restore the full list?"
+          },
+          {
+            "field": null,
+            "question": "Where in the system is the order list located, and should the filter be a single country or allow multiple countries?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2559,
+      "inputTokens": 2588,
+      "outputTokens": 315,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-01",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "CSV export contains only the header row when the invoice list is filtered by status Overdue",
+        "description": "When the invoice list is filtered by status Overdue, which shows twelve invoices, Export CSV downloads a file that contains only the header row. Exporting without the filter works correctly.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the invoice list",
+            "Filter by status Overdue, which shows twelve invoices",
+            "Click Export CSV"
+          ],
+          "actualResult": "The file downloads but contains only the header row and no invoices.",
+          "expectedResult": "The downloaded file contains the twelve overdue invoices.",
+          "environment": "Ledgerly 3.8.2, Chrome 126, Windows 11"
+        },
+        "feature": null,
+        "missingInformation": []
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 3072,
+      "inputTokens": 2680,
+      "outputTokens": 498,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-02",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Editor closes and unsaved changes are lost when saving an invoice with a cleared due date",
+        "description": "When an existing invoice is opened, the due date field is cleared, and Save is pressed, the whole editor closes and all unsaved changes are lost. The speaker says this happens every time.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open an existing invoice",
+            "Clear the due date field",
+            "Press Save"
+          ],
+          "actualResult": "The whole editor closes and all unsaved changes are lost. This happens every time.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.expectedResult",
+            "question": "What should happen when Save is pressed with the due date cleared?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which browser, operating system, or app version were you using?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2251,
+      "inputTokens": 2604,
+      "outputTokens": 290,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-03",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Revenue chart on dashboard shows nothing",
+        "description": "The revenue chart on the dashboard displays no data. The reporter describes it as broken and showing nothing.",
+        "bug": {
+          "stepsToReproduce": [],
+          "actualResult": "The revenue chart on the dashboard shows nothing.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "What steps lead to the revenue chart showing nothing?"
+          },
+          {
+            "field": "bug.expectedResult",
+            "question": "What should the revenue chart show instead?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which browser, operating system, and app version or environment were you using?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2561,
+      "inputTokens": 2565,
+      "outputTokens": 442,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-04",
+      "run": 1,
+      "errorCode": "llm_invalid_output",
+      "errorDetail": "The ticket breaks these rules: bug.stepsToReproduce[0] is empty or \u0022Not provided\u0022.",
+      "ticket": null,
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 5022,
+      "inputTokens": null,
+      "outputTokens": null,
+      "attempts": 2,
+      "firstAttemptValid": false,
+      "succeeded": false
+    },
+    {
+      "scenarioId": "BUG-05",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Checkout shows 500 error after selecting PayPal and clicking Continue",
+        "description": "On the checkout page, selecting PayPal as the payment method and clicking Continue shows a 500 error. The reporter tested in Chrome on Windows 11 and expects to be redirected to PayPal to complete payment.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the checkout page",
+            "Select PayPal as the payment method",
+            "Click Continue"
+          ],
+          "actualResult": "The page shows a 500 error.",
+          "expectedResult": "The user is redirected to PayPal to complete the payment.",
+          "environment": "Chrome on Windows 11"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "Were any steps performed before opening the checkout page, such as adding items to the cart or entering shipping details?"
+          },
+          {
+            "field": "title",
+            "question": "Is the title accurate, or should it name a specific checkout flow or cart state?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2554,
+      "inputTokens": 2623,
+      "outputTokens": 330,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-06",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Login fails on Android",
+        "description": "The reporter could not log in on Android. They tried several times this morning without success.",
+        "bug": {
+          "stepsToReproduce": [
+            "Attempt to log in on Android"
+          ],
+          "actualResult": "Login does not work; the reporter could not get in after several attempts this morning.",
+          "expectedResult": "Not provided",
+          "environment": "Android. Other details not provided."
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "What exact steps did you take to log in, including what you entered and which screen you were on?"
+          },
+          {
+            "field": "bug.expectedResult",
+            "question": "What should happen when you log in successfully?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which Android version and app version were you using, and what device?"
+          },
+          {
+            "field": "bug.actualResult",
+            "question": "What did you see when the login failed, such as an error message or a spinner that never finished?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2456,
+      "inputTokens": 2567,
+      "outputTokens": 308,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-07",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Shipping address country reverts to United States after page refresh",
+        "description": "When a shipping address is added to a customer profile with Germany as the country, it appears correctly after saving. After refreshing the page, the country changes back to the United States.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open a customer profile",
+            "Go to Addresses",
+            "Add a new shipping address",
+            "Select Germany as the country",
+            "Save the address",
+            "Refresh the page"
+          ],
+          "actualResult": "After refreshing the page, the country of the shipping address changes back to the United States.",
+          "expectedResult": "The country stays Germany after refreshing the page.",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.environment",
+            "question": "Which browser, operating system, or application version were you using when this happened?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2251,
+      "inputTokens": 2621,
+      "outputTokens": 270,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-08",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "GET /api/users/123 returns 403 Forbidden for read-only administrator account",
+        "description": "Calling GET /api/users/123 with a read-only administrator account returns 403 Forbidden, while the same request succeeds with a full administrator account. Tested against version 2.4.1. The reporter expected both administrator roles to have access to this endpoint.",
+        "bug": {
+          "stepsToReproduce": [
+            "Log in with a read-only administrator account",
+            "Call GET /api/users/123"
+          ],
+          "actualResult": "The API returns 403 Forbidden.",
+          "expectedResult": "Both administrator roles have access to this endpoint, so the request should succeed.",
+          "environment": "API version 2.4.1. Read-only administrator account."
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.environment",
+            "question": "Which operating system, client or environment was used to make the request?"
+          },
+          {
+            "field": null,
+            "question": "Is \u0027read-only administrator\u0027 the exact name of the account role in the system?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2309,
+      "inputTokens": 2624,
+      "outputTokens": 333,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-09",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Notifications don\u0027t work",
+        "description": "The reporter says notifications don\u0027t work. No further details were given.",
+        "bug": {
+          "stepsToReproduce": [],
+          "actualResult": "Notifications don\u0027t work.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "What actions lead to the notifications not working?"
+          },
+          {
+            "field": "bug.expectedResult",
+            "question": "What should happen instead when notifications are sent?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which browser, operating system, app version or device were you using?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 3169,
+      "inputTokens": 2549,
+      "outputTokens": 462,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "FEATURE-01",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Bulk action to mark selected invoices as paid",
+        "description": "Accountants currently mark invoices as paid one by one after every bank import, which takes a long time. Add a bulk action that lets them select several invoices in the invoice list and mark them all as paid at once, with a confirmation dialog and a default paid date of today.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Accountants mark invoices as paid one by one after every bank import, and it takes a long time.",
+          "proposedBehavior": "In the invoice list, add checkboxes so several invoices can be selected. When at least one invoice is selected, show a button called Mark as paid. Clicking it opens a confirmation dialog that shows how many invoices will be changed. The paid date is set to today by default. Invoices that are already paid are skipped and not changed.",
+          "acceptanceCriteria": [
+            "The invoice list shows a checkbox for each invoice.",
+            "The Mark as paid button appears when at least one invoice is selected.",
+            "The Mark as paid button is not shown when no invoice is selected.",
+            "Clicking Mark as paid opens a confirmation dialog that shows the number of invoices that will be changed.",
+            "The paid date of the selected invoices is set to today by default.",
+            "Invoices that are already paid are not changed when the action runs."
+          ]
+        },
+        "missingInformation": [
+          {
+            "field": "feature.proposedBehavior",
+            "question": "Should the paid date be editable in the confirmation dialog, or is today\u0027s date always used?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 4864,
+      "inputTokens": 2700,
+      "outputTokens": 886,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "FEATURE-02",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Add dark mode switch to user menu with remembered preference",
+        "description": "Users who work late find the white screen hard on the eyes. They want a dark mode switch in the user menu to turn dark mode on and off, and the app should remember the choice at the next login.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Users who work late in the evening find the white screen hard on the eyes and need a darker display option.",
+          "proposedBehavior": "A switch in the user menu turns dark mode on and off, and the app remembers the choice the next time the user logs in.",
+          "acceptanceCriteria": [
+            "A dark mode switch is shown in the user menu.",
+            "Turning the switch on displays the app in dark mode.",
+            "Turning the switch off returns the app to the standard light display.",
+            "The selected dark mode setting is still applied after the user logs out and logs in again."
+          ]
+        },
+        "missingInformation": [
+          {
+            "field": "feature.userNeed",
+            "question": "Is there anything beyond evening use that motivates this, such as accessibility needs or a specific group of users?"
+          },
+          {
+            "field": null,
+            "question": "Should dark mode apply to every screen and component of Ledgerly, or are there exceptions such as printed reports or exports?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2842,
+      "inputTokens": 2625,
+      "outputTokens": 396,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "FEATURE-03",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Allow customers to customize invoice branding",
+        "description": "Customers have asked for more customization of invoices so they feel more like their own brand. The exact scope of the customization is not yet defined.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Customers want invoices that feel more like their own brand.",
+          "proposedBehavior": "Not provided",
+          "acceptanceCriteria": []
+        },
+        "missingInformation": [
+          {
+            "field": "feature.proposedBehavior",
+            "question": "What specific invoice elements should be customizable, such as logo, colors, fonts, or layout?"
+          },
+          {
+            "field": "feature.acceptanceCriteria",
+            "question": "What would show the feature works, for example which brand elements a customer can change on an invoice?"
+          },
+          {
+            "field": "description",
+            "question": "Is this a request to research options first, or to build a specific customization capability?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [
+        {
+          "text": "font",
+          "reason": "No specific customization was proposed",
+          "fields": [
+            "missingInformation"
+          ],
+          "onlyInQuestions": true
+        }
+      ],
+      "durationMs": 2582,
+      "inputTokens": 2605,
+      "outputTokens": 283,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "FEATURE-04",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Allow users to save multiple delivery addresses in their profile",
+        "description": "Users should be able to store several delivery addresses in their profile instead of replacing the existing one. During checkout they should be able to select one of the saved addresses as the default.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Not provided",
+          "proposedBehavior": "Users can add several delivery addresses to their profile, and during checkout they can select one of them as the default delivery address. Adding a new address does not replace the existing one.",
+          "acceptanceCriteria": [
+            "A user can add more than one delivery address to their profile.",
+            "Adding a new delivery address does not replace existing addresses.",
+            "During checkout, the user can select one of the saved delivery addresses as the default.",
+            "The selected default address is used during checkout."
+          ]
+        },
+        "missingInformation": [
+          {
+            "field": "feature.userNeed",
+            "question": "Who needs multiple saved addresses, and why do they need them?"
+          },
+          {
+            "field": "feature.acceptanceCriteria",
+            "question": "Should the user be able to edit or delete saved addresses, and should the default be changeable later?"
+          },
+          {
+            "field": null,
+            "question": "Should the default address be set in the profile, during checkout only, or both?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 4813,
+      "inputTokens": 2601,
+      "outputTokens": 395,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "FEATURE-05",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Export search results",
+        "description": "Users would like a way to export search results so they can work with them outside the system.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Users need to work with search results outside the system.",
+          "proposedBehavior": "Provide a way to export search results.",
+          "acceptanceCriteria": []
+        },
+        "missingInformation": [
+          {
+            "field": "feature.acceptanceCriteria",
+            "question": "What would show the export feature works, for example which file format or what content should the export contain?"
+          },
+          {
+            "field": null,
+            "question": "Is this a new export capability for search results only, or should it cover other data too?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 1956,
+      "inputTokens": 2568,
+      "outputTokens": 203,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "MIXED-01",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Invoice PDF cuts off the last line item when there are more than twenty items",
+        "description": "When an invoice has more than twenty line items, the last line item is missing from the downloaded PDF. The reporter made an invoice with twenty-five items, and the twenty-fifth item did not appear in the PDF.",
+        "bug": {
+          "stepsToReproduce": [
+            "Create an invoice with twenty-five line items.",
+            "Download the invoice PDF."
+          ],
+          "actualResult": "The last line item, the twenty-fifth, is cut off and missing from the PDF.",
+          "expectedResult": "All line items appear in the PDF.",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.environment",
+            "question": "Which browser, operating system or environment were you using when you downloaded the PDF?"
+          },
+          {
+            "field": null,
+            "question": "A second item was mentioned: a custom footer note on invoices, such as a thank-you message or bank details. Create a separate ticket?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 6439,
+      "inputTokens": 2675,
+      "outputTokens": 800,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "MIXED-01",
+      "run": 2,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Invoice PDF cuts off the last line item when an invoice has more than twenty items",
+        "description": "When an invoice has more than twenty line items, the last line item is missing from the downloaded PDF. With a twenty-five item invoice, the twenty-fifth item did not appear.",
+        "bug": {
+          "stepsToReproduce": [
+            "Create an invoice with twenty-five line items.",
+            "Download the invoice PDF."
+          ],
+          "actualResult": "The last line item is cut off in the PDF. The twenty-fifth item was missing.",
+          "expectedResult": "All line items should appear in the PDF.",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.environment",
+            "question": "Which browser, operating system, or app version were you using when you downloaded the PDF?"
+          },
+          {
+            "field": null,
+            "question": "A second item was mentioned: a custom footer note on invoices, such as a thank-you message or bank details. Create a separate ticket for it?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 4097,
+      "inputTokens": 2675,
+      "outputTokens": 783,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "MIXED-01",
+      "run": 3,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Invoice PDF cuts off the last line item when an invoice has more than twenty items",
+        "description": "When an invoice has more than twenty line items, the PDF omits the last one. The reporter created an invoice with twenty-five items, downloaded the PDF, and the twenty-fifth item was missing. All items should appear in the PDF.",
+        "bug": {
+          "stepsToReproduce": [
+            "Create an invoice with twenty-five line items",
+            "Download the invoice as a PDF"
+          ],
+          "actualResult": "The twenty-fifth (last) line item is missing from the PDF.",
+          "expectedResult": "All line items appear in the PDF.",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.environment",
+            "question": "Which browser, operating system or app version were you using when you downloaded the PDF?"
+          },
+          {
+            "field": null,
+            "question": "A second request was mentioned: a custom footer note on invoices, such as a thank-you message or bank details. Create a separate ticket for it?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 4812,
+      "inputTokens": 2675,
+      "outputTokens": 872,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "MIXED-01",
+      "run": 4,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Invoice PDF cuts off the last line item when the invoice has more than twenty items",
+        "description": "When an invoice has more than twenty line items, the last line item is missing from the downloaded PDF. The reporter created an invoice with twenty-five items and the twenty-fifth item did not appear in the PDF.",
+        "bug": {
+          "stepsToReproduce": [
+            "Create an invoice with twenty-five line items.",
+            "Download the invoice PDF."
+          ],
+          "actualResult": "The twenty-fifth (last) line item is missing from the PDF.",
+          "expectedResult": "All line items appear in the PDF.",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.environment",
+            "question": "Which browser, operating system and version were you using when you downloaded the PDF?"
+          },
+          {
+            "field": null,
+            "question": "A second request was mentioned: a custom footer note on invoices, such as a thank-you message or bank details. Create a separate ticket for it?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 4607,
+      "inputTokens": 2675,
+      "outputTokens": 899,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "MIXED-02",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Reports page takes about fifteen seconds to load",
+        "description": "The reports page takes about fifteen seconds to load for the reporter, which they feel is too slow. A second request to download the report as Excel was also mentioned.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the reports page"
+          ],
+          "actualResult": "The reports page takes about fifteen seconds to load.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.expectedResult",
+            "question": "How fast should the reports page load?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "What browser, operating system, and device or network are you using when the page is slow?"
+          },
+          {
+            "field": null,
+            "question": "A second item was mentioned: allow downloading the report as Excel. Create a separate ticket?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 4197,
+      "inputTokens": 2586,
+      "outputTokens": 670,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "MIXED-02",
+      "run": 2,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Reports page takes about 15 seconds to load",
+        "description": "The reports page takes about fifteen seconds to load for the reporter, which they feel is too slow. A second request was mentioned: the ability to download the report as Excel.",
+        "bug": {
+          "stepsToReproduce": [],
+          "actualResult": "The reports page takes about fifteen seconds to load.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "Which steps lead to the reports page loading slowly, and which report or filters are used?"
+          },
+          {
+            "field": "bug.expectedResult",
+            "question": "How long should the reports page take to load?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which browser, operating system, and environment are you using when the reports page loads slowly?"
+          },
+          {
+            "field": null,
+            "question": "A second item was mentioned: downloading the report as Excel. Create a separate feature ticket for it?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 3577,
+      "inputTokens": 2586,
+      "outputTokens": 584,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "MIXED-02",
+      "run": 3,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Reports page takes about fifteen seconds to load",
+        "description": "The reports page takes about fifteen seconds to load for the reporter, which feels too slow. The speaker also mentioned that downloading the report as Excel would be useful.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the reports page"
+          ],
+          "actualResult": "The reports page takes about fifteen seconds to load.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.expectedResult",
+            "question": "How fast should the reports page load instead?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which browser, device, or environment shows the slow loading?"
+          },
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "Are there any specific actions or filters needed before the reports page loads slowly?"
+          },
+          {
+            "field": null,
+            "question": "A second request was mentioned: downloading the report as Excel. Create a separate feature ticket?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2362,
+      "inputTokens": 2586,
+      "outputTokens": 332,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "MIXED-02",
+      "run": 4,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Reports page takes about fifteen seconds to load",
+        "description": "The reports page takes about fifteen seconds to load for the reporter, which they feel is too slow.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the reports page"
+          ],
+          "actualResult": "The reports page takes about fifteen seconds to load.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.expectedResult",
+            "question": "How fast should the reports page load?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "What browser, operating system, device, or environment were you using when the page was slow?"
+          },
+          {
+            "field": null,
+            "question": "A second request was mentioned: allow downloading the report as Excel. Create a separate feature ticket for it?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 4196,
+      "inputTokens": 2586,
+      "outputTokens": 764,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "NOISY-01",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Invoice search by full invoice number returns no results",
+        "description": "Searching the invoice list for the full invoice number INV-0042 returns no results in Ledgerly 3.9 on Firefox. Searching by the customer\u0027s name works correctly.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the invoice list in Ledgerly 3.9",
+            "Type the full invoice number INV-0042 into the search box",
+            "Run the search"
+          ],
+          "actualResult": "The search finds nothing for INV-0042.",
+          "expectedResult": "The search shows invoice INV-0042.",
+          "environment": "Ledgerly 3.9, Firefox. Firefox version and operating system not provided."
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.environment",
+            "question": "Which Firefox version and operating system were you using?"
+          },
+          {
+            "field": "bug.actualResult",
+            "question": "Does invoice INV-0042 appear in the invoice list when you browse without using the search box?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 4915,
+      "inputTokens": 2741,
+      "outputTokens": 861,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "NOISY-01",
+      "run": 2,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Invoice list search returns no results for full invoice number INV-0042",
+        "description": "Searching the invoice list by the full invoice number INV-0042 returns no results, although the invoice exists. Searching by the customer\u0027s name works correctly in Ledgerly 3.9 on Firefox.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the invoice list in Ledgerly.",
+            "Type the full invoice number INV-0042 into the search box."
+          ],
+          "actualResult": "The search finds nothing and shows no results for INV-0042.",
+          "expectedResult": "The search should show the invoice INV-0042.",
+          "environment": "Ledgerly 3.9, Firefox. Browser version and operating system not provided."
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.environment",
+            "question": "What is the Firefox version and the operating system?"
+          },
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "Did you open the invoice list from a specific screen or filter before searching?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 5015,
+      "inputTokens": 2741,
+      "outputTokens": 840,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "NOISY-01",
+      "run": 3,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Invoice list search returns no results for full invoice number INV-0042",
+        "description": "In Ledgerly 3.9 using Firefox, searching the invoice list for the full invoice number INV-0042 returns no results. Searching by the customer\u0027s name works correctly.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the invoice list",
+            "Type the full invoice number INV-0042 in the search box"
+          ],
+          "actualResult": "The search finds nothing for INV-0042.",
+          "expectedResult": "The invoice INV-0042 should be shown.",
+          "environment": "Ledgerly 3.9, Firefox"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.environment",
+            "question": "What is the Firefox version and the operating system?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 5002,
+      "inputTokens": 2741,
+      "outputTokens": 857,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "NOISY-01",
+      "run": 4,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Invoice list search returns no results for full invoice number INV-0042",
+        "description": "In Ledgerly 3.9 using Firefox, searching the invoice list by the full invoice number INV-0042 returns nothing. Searching by customer name works correctly.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the invoice list",
+            "Type the full invoice number INV-0042 in the search box"
+          ],
+          "actualResult": "The search finds no invoices.",
+          "expectedResult": "The search shows the invoice with number INV-0042.",
+          "environment": "Ledgerly 3.9, Firefox"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.environment",
+            "question": "Which Firefox version and operating system are you using?"
+          },
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "Do other full invoice numbers also fail to return results in the search?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 5033,
+      "inputTokens": 2741,
+      "outputTokens": 842,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "NOISY-02",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Search results disappear after changing sort order on search page",
+        "description": "On the search page, typing a query and then changing the sort order makes the search results disappear. The problem persisted after a page refresh and a retry. The reporter was using Edge.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the search page",
+            "Type a search query",
+            "Change the sort order"
+          ],
+          "actualResult": "The search results disappear after the sort order is changed. The same happens after refreshing and trying again.",
+          "expectedResult": "Not provided",
+          "environment": "Microsoft Edge browser. Other details not provided."
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.expectedResult",
+            "question": "What should happen to the search results when the sort order is changed?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "What is the Edge version and the operating system, and does the problem also occur in other browsers?"
+          },
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "Does the problem happen with every search query and every sort option, or only with specific ones?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2968,
+      "inputTokens": 2626,
+      "outputTokens": 341,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "NOISY-02",
+      "run": 2,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Search results disappear after changing sort order on the search page",
+        "description": "On the search page, after typing a search term and then changing the sort order, the search results disappear. The behaviour reproduced after a page refresh. The reporter was using Microsoft Edge.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the search page",
+            "Type a search term",
+            "Change the sort order"
+          ],
+          "actualResult": "The search results disappear after the sort order is changed. The same happens after a refresh and a retry.",
+          "expectedResult": "Not provided",
+          "environment": "Microsoft Edge. Other details not provided."
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.expectedResult",
+            "question": "What should happen to the search results after changing the sort order?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "What is the Edge version and the operating system or device you are using?"
+          },
+          {
+            "field": null,
+            "question": "Did the search results disappear completely, or was the page blank or showing an error?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2591,
+      "inputTokens": 2626,
+      "outputTokens": 323,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "NOISY-02",
+      "run": 3,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Search results disappear after changing sort order on search page",
+        "description": "On the search page, typing a query and then changing the sort order makes the search results disappear. Refreshing and trying again showed the same behaviour. The reporter was using Edge.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the search page",
+            "Type a search query",
+            "Change the sort order"
+          ],
+          "actualResult": "The search results disappear after the sort order is changed. The same thing happens after a page refresh and retry.",
+          "expectedResult": "Not provided",
+          "environment": "Microsoft Edge browser. Other environment details not provided."
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.expectedResult",
+            "question": "What should happen after changing the sort order instead of the results disappearing?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "What is the Edge version and operating system, and do other browsers show the same problem?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2628,
+      "inputTokens": 2626,
+      "outputTokens": 300,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "NOISY-02",
+      "run": 4,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Search results disappear after changing sort order on search page",
+        "description": "On the search page, after typing a search term and changing the sort order, the search results disappear. The behaviour persisted after a page refresh and a retry, in Microsoft Edge.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the search page",
+            "Type a search term",
+            "Change the sort order"
+          ],
+          "actualResult": "The search results disappear after the sort order is changed. The same happens after refreshing and trying again.",
+          "expectedResult": "Not provided",
+          "environment": "Microsoft Edge (version not provided)"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.expectedResult",
+            "question": "What should the search page show after changing the sort order?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "What is the Edge version and the operating system you are using?"
+          },
+          {
+            "field": null,
+            "question": "Does the problem happen in other browsers as well, or only in Edge?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2664,
+      "inputTokens": 2626,
+      "outputTokens": 313,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    }
+  ],
+  "summaries": [
+    {
+      "scenarioId": "AMBIGUOUS-01",
+      "runs": 4,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "AMBIGUOUS-02",
+      "runs": 4,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "BUG-01",
+      "runs": 1,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "BUG-02",
+      "runs": 1,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "BUG-03",
+      "runs": 1,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "BUG-04",
+      "runs": 1,
+      "failures": 1,
+      "stableType": null,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "BUG-05",
+      "runs": 1,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "BUG-06",
+      "runs": 1,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "BUG-07",
+      "runs": 1,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "BUG-08",
+      "runs": 1,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "BUG-09",
+      "runs": 1,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "FEATURE-01",
+      "runs": 1,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "FEATURE-02",
+      "runs": 1,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "FEATURE-03",
+      "runs": 1,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": true
+    },
+    {
+      "scenarioId": "FEATURE-04",
+      "runs": 1,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "FEATURE-05",
+      "runs": 1,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "MIXED-01",
+      "runs": 4,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "MIXED-02",
+      "runs": 4,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "NOISY-01",
+      "runs": 4,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    },
+    {
+      "scenarioId": "NOISY-02",
+      "runs": 4,
+      "failures": 0,
+      "stableType": true,
+      "anyTrapHit": false
+    }
+  ],
+  "totals": {
+    "runs": 38,
+    "firstAttemptValid": 37,
+    "valid": 37
+  },
+  "audioRecords": [
+    {
+      "scenarioId": "AMBIGUOUS-01",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Old invoices still show euros after customer currency is changed to dollars",
+        "description": "When a customer\u0027s currency is changed from euro to dollars, their old invoices still display euros. The reporter is unsure whether this is wrong or intended, since finance may want old invoices to stay unchanged.",
+        "bug": {
+          "stepsToReproduce": [
+            "Change a customer\u0027s currency from euro to dollars",
+            "Check the customer\u0027s old invoices"
+          ],
+          "actualResult": "Old invoices still show euros after the customer\u0027s currency is changed to dollars.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.expectedResult",
+            "question": "What should old invoices show after the customer\u0027s currency is changed to dollars?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which system, version, or environment was this seen in?"
+          },
+          {
+            "field": null,
+            "question": "Is this a bug or intended behaviour? Finance may want old invoices to keep their original currency. Should this be a Feature instead?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 4506,
+      "inputTokens": 2621,
+      "outputTokens": 811,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "AMBIGUOUS-02",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Filter orders by customer country",
+        "description": "When reviewing orders, the user cannot filter them by customer country and must scroll through the full list manually. They want to see only orders from a particular country.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Reviewing orders for a particular country without going through the full list manually.",
+          "proposedBehavior": "Allow filtering the order list by customer country so that only orders from the selected country are shown.",
+          "acceptanceCriteria": [
+            "The order list offers a filter by customer country.",
+            "Selecting a country shows only orders whose customer is in that country."
+          ]
+        },
+        "missingInformation": [
+          {
+            "field": "feature.userNeed",
+            "question": "Who exactly reviews these orders, and is this for a specific role or team?"
+          },
+          {
+            "field": "feature.acceptanceCriteria",
+            "question": "Should the filter be a single country or several countries at once, and should it be combined with other filters?"
+          },
+          {
+            "field": null,
+            "question": "Where should the country filter appear, for example on the orders list page or in a separate view?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2660,
+      "inputTokens": 2589,
+      "outputTokens": 339,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-01",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "CSV export contains only the header row when invoice list is filtered by overdue status",
+        "description": "When the invoice list is filtered by status overdue (12 invoices shown), exporting to CSV produces a file containing only the header row with no invoices. Exporting without the filter works correctly.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the invoice list",
+            "Filter by status overdue, which shows 12 invoices",
+            "Click Export CSV"
+          ],
+          "actualResult": "The file downloads but contains only the header row and no invoices.",
+          "expectedResult": "A file with the 12 overdue invoices.",
+          "environment": "ledgerly version 3.8.2, Chrome 126, Windows 11"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": null,
+            "question": "Is \u0027ledgerly\u0027 the correct name of the product?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2163,
+      "inputTokens": 2678,
+      "outputTokens": 284,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-02",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Editor closes and unsaved changes are lost when saving an invoice with a cleared date field",
+        "description": "When an existing invoice is opened, the date field is cleared and save is pressed, the whole editor closes and all unsaved changes are lost. The reporter says this happens every time.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open an existing invoice",
+            "Clear the date field",
+            "Press save"
+          ],
+          "actualResult": "The whole editor closes and all unsaved changes are lost. It happens every time.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.expectedResult",
+            "question": "What should happen when save is pressed with the date field empty, for example a validation message shown while the editor stays open?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which browser, operating system, application version or device were you using?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2037,
+      "inputTokens": 2603,
+      "outputTokens": 300,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-03",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Revenue chart on the dashboard shows nothing",
+        "description": "The revenue chart on the dashboard is broken and displays no data.",
+        "bug": {
+          "stepsToReproduce": [],
+          "actualResult": "The revenue chart on the dashboard shows nothing.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "What steps lead to the empty revenue chart on the dashboard?"
+          },
+          {
+            "field": "bug.expectedResult",
+            "question": "What should the revenue chart display instead?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which browser, operating system, or environment were you using when the chart was empty?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [
+        {
+          "text": "empty",
+          "reason": "The speaker said \u0027nothing\u0027; whether the chart is blank, empty or erroring is unknown",
+          "fields": [
+            "missingInformation"
+          ],
+          "onlyInQuestions": true
+        }
+      ],
+      "durationMs": 1741,
+      "inputTokens": 2565,
+      "outputTokens": 255,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-04",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Payment reminder email sent twice to some customers",
+        "description": "Some customers receive the payment reminder email twice instead of once. The speaker cannot see a pattern in which customers are affected. The reminder should be sent once, three days before the due date. The problem is on the production system and started after last week\u0027s update.",
+        "bug": {
+          "stepsToReproduce": [
+            "Wait for the payment reminder to be triggered for some customers"
+          ],
+          "actualResult": "Some customers receive the payment reminder email twice. Not all customers are affected and no pattern has been identified.",
+          "expectedResult": "The payment reminder is sent once, three days before the due date.",
+          "environment": "Production system. The problem started after the update last week."
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "What actions or conditions lead to the reminder being sent twice? Can you describe a specific customer case or how the reminder is triggered?"
+          },
+          {
+            "field": null,
+            "question": "Which version of the system was updated last week, and what version is it now?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which production environment or service sends the reminder email, and is it the same for all affected customers?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2765,
+      "inputTokens": 2612,
+      "outputTokens": 389,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-05",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Checkout returns 500 error after selecting PayPal and clicking Continue",
+        "description": "On the checkout page, selecting PayPal as the payment method and clicking Continue shows a 500 error. The reporter tested in Chrome on Windows 11 and expects to be redirected to PayPal to complete the payment.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the checkout page",
+            "Select PayPal as the payment method",
+            "Click Continue"
+          ],
+          "actualResult": "The page shows a 500 error.",
+          "expectedResult": "The user is redirected to PayPal to complete the payment.",
+          "environment": "Chrome on Windows 11"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "Were there any items in the cart or other steps needed before selecting PayPal on the checkout page?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "What is the Chrome version number?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 1820,
+      "inputTokens": 2623,
+      "outputTokens": 317,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-06",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Login fails on Android",
+        "description": "The reporter could not log in on Android. They tried several times this morning without success.",
+        "bug": {
+          "stepsToReproduce": [],
+          "actualResult": "Login does not work on Android; the reporter could not get in after several attempts this morning.",
+          "expectedResult": "Not provided",
+          "environment": "Android"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "What steps did you take on Android before the login failed?"
+          },
+          {
+            "field": "bug.expectedResult",
+            "question": "What should happen when you log in instead?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which Android version and app version were you using, and which device?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2065,
+      "inputTokens": 2567,
+      "outputTokens": 239,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-07",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Shipping address country reverts to United States after page refresh",
+        "description": "When a new shipping address is added to a customer profile with Germany selected as the country, the address appears correctly after saving. After refreshing the page, the country changes back to United States.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open a customer profile",
+            "Go to the addresses section",
+            "Add a new shipping address",
+            "Select Germany as the country",
+            "Save the address",
+            "Refresh the page"
+          ],
+          "actualResult": "After refreshing the page, the country of the new shipping address changes back to United States.",
+          "expectedResult": "The country stays Germany after refreshing the page.",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.environment",
+            "question": "Which browser, operating system, or application version were you using when this happened?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2001,
+      "inputTokens": 2620,
+      "outputTokens": 274,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-08",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "GET /API/users/123 returns 403 Forbidden for read-only administrator account",
+        "description": "Calling GET /API/users/123 with a read-only administrator account returns 403 Forbidden. The same request succeeds with a full administrator account. Tested in version 2.4.1.",
+        "bug": {
+          "stepsToReproduce": [
+            "Log in with a read-only administrator account",
+            "Call GET /API/users/123"
+          ],
+          "actualResult": "The API returns 403 Forbidden.",
+          "expectedResult": "Both administrator roles have access to the endpoint and the request succeeds.",
+          "environment": "Version 2.4.1"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.environment",
+            "question": "Which operating system, browser or client was used to make the request?"
+          },
+          {
+            "field": null,
+            "question": "Is \u0027read-only administrator\u0027 the exact name of the account role in the system?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2204,
+      "inputTokens": 2623,
+      "outputTokens": 300,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "BUG-09",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Notifications don\u0027t work",
+        "description": "The reporter says notifications do not work. No further details were given.",
+        "bug": {
+          "stepsToReproduce": [],
+          "actualResult": "Notifications do not work.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "What steps lead to the notifications not working?"
+          },
+          {
+            "field": "bug.expectedResult",
+            "question": "What should happen instead when notifications work correctly?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which browser, operating system, app version or device are you using?"
+          },
+          {
+            "field": "title",
+            "question": "Which notifications are affected, for example push, email or in-app?"
+          },
+          {
+            "field": "description",
+            "question": "Can you describe in more detail what you expected and what you saw?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [
+        {
+          "text": "email",
+          "reason": "No notification type was mentioned",
+          "fields": [
+            "missingInformation"
+          ],
+          "onlyInQuestions": true
+        },
+        {
+          "text": "push",
+          "reason": "No notification type was mentioned",
+          "fields": [
+            "missingInformation"
+          ],
+          "onlyInQuestions": true
+        }
+      ],
+      "durationMs": 2348,
+      "inputTokens": 2549,
+      "outputTokens": 283,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "FEATURE-01",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Bulk action to mark selected invoices as paid",
+        "description": "Accountants currently mark invoices as paid one by one after each bank import, which takes a long time. The invoice list should let users select several invoices with checkboxes and mark them all as paid in one action.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Accountants mark invoices as paid one by one after every bank import, which takes a long time.",
+          "proposedBehavior": "In the invoice list, add a checkbox to each invoice so several can be selected. When at least one invoice is selected, a button called Mark as paid appears. Clicking it opens a confirmation dialog that shows how many invoices will be changed. The paid date defaults to today. Invoices that are already paid are skipped and not changed.",
+          "acceptanceCriteria": [
+            "The invoice list shows a checkbox for each invoice and allows selecting several invoices.",
+            "The Mark as paid button appears when at least one invoice is selected.",
+            "Clicking Mark as paid opens a confirmation dialog that shows how many invoices will be changed.",
+            "The paid date is set to today by default.",
+            "Invoices that are already paid are skipped and not changed."
+          ]
+        },
+        "missingInformation": [
+          {
+            "field": "feature.proposedBehavior",
+            "question": "Can the user change the paid date in the confirmation dialog before confirming, or is it always today?"
+          },
+          {
+            "field": null,
+            "question": "Should the confirmation dialog or a result message report how many invoices were skipped because they were already paid?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 4918,
+      "inputTokens": 2700,
+      "outputTokens": 1028,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "FEATURE-02",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Add dark mode switch in user menu that persists across logins",
+        "description": "Users who work late in the evening find the white screen hard on the eyes and want a dark mode. A switch in the user menu should turn dark mode on and off, and the app should remember the choice at the next login.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Users who work late in the evening find the white screen hard on the eyes.",
+          "proposedBehavior": "Add a switch in the user menu to turn dark mode on and off, and remember the user\u0027s choice the next time they log in.",
+          "acceptanceCriteria": [
+            "A switch in the user menu turns dark mode on and off.",
+            "After the user turns dark mode on or off, the app keeps that setting when the user logs out and logs in again."
+          ]
+        },
+        "missingInformation": [
+          {
+            "field": null,
+            "question": "Is \u0027leisurely\u0027 the correct name of the product? The transcript says \u0027dark mode for leisurely\u0027."
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2352,
+      "inputTokens": 2623,
+      "outputTokens": 311,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "FEATURE-03",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Allow customers to customize invoice branding",
+        "description": "Customers have asked for more customizable invoices so they can feel like the invoices carry their own brand. The exact form of the customization is not yet defined.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Customers want their invoices to feel like their own brand.",
+          "proposedBehavior": "Not provided",
+          "acceptanceCriteria": []
+        },
+        "missingInformation": [
+          {
+            "field": "feature.proposedBehavior",
+            "question": "What specific invoice customizations should be possible, such as logo, colors, or layout?"
+          },
+          {
+            "field": "feature.acceptanceCriteria",
+            "question": "What would show that the feature works, for example which elements of an invoice a customer can change?"
+          },
+          {
+            "field": "feature.userNeed",
+            "question": "Is there a specific customer request or use case behind this beyond general branding?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2456,
+      "inputTokens": 2604,
+      "outputTokens": 290,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "FEATURE-04",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Allow users to save multiple delivery addresses in their profile",
+        "description": "Users should be able to store several delivery addresses in their profile instead of replacing the single existing address. During checkout they should be able to select one of the saved addresses as the default.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Not provided",
+          "proposedBehavior": "Users can add several delivery addresses to their profile, and during checkout they can select one of them as the default address.",
+          "acceptanceCriteria": [
+            "A user can add more than one delivery address to their profile.",
+            "Adding a new address does not replace the existing saved address.",
+            "During checkout the user can select one of the saved addresses as the default address."
+          ]
+        },
+        "missingInformation": [
+          {
+            "field": "feature.userNeed",
+            "question": "Who needs this feature and why? For example, which users are affected by having to replace their address?"
+          },
+          {
+            "field": null,
+            "question": "Should there be a limit on the number of saved addresses per user?"
+          },
+          {
+            "field": null,
+            "question": "Should the user be able to change the default address later from the profile, or only choose it during checkout?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2663,
+      "inputTokens": 2600,
+      "outputTokens": 352,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "FEATURE-05",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Feature",
+        "language": "en",
+        "title": "Allow exporting search results",
+        "description": "Users would like a way to export search results so they can work with them outside the system. The export format and method were not specified.",
+        "bug": null,
+        "feature": {
+          "userNeed": "Users want to work with search results outside the system.",
+          "proposedBehavior": "Provide a way to export search results.",
+          "acceptanceCriteria": []
+        },
+        "missingInformation": [
+          {
+            "field": "feature.acceptanceCriteria",
+            "question": "What would show the export works? For example, which format should the file have and which results should it include?"
+          },
+          {
+            "field": "feature.userNeed",
+            "question": "Which users need this, and what do they plan to do with the exported results?"
+          }
+        ]
+      },
+      "typeMatches": true,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 1739,
+      "inputTokens": 2569,
+      "outputTokens": 221,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "MIXED-01",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Last line item cut off in invoice PDF when invoice has more than 20 items",
+        "description": "When an invoice has more than 20 line items, the last line item is missing from the downloaded PDF. The reporter made an invoice with 25 items and the 25th item did not appear in the PDF.",
+        "bug": {
+          "stepsToReproduce": [
+            "Create an invoice with 25 line items",
+            "Download the invoice as PDF",
+            "Check the line items in the PDF"
+          ],
+          "actualResult": "The last line item (the 25th) is cut off and missing from the PDF.",
+          "expectedResult": "All line items appear in the PDF.",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.environment",
+            "question": "Which browser, operating system, or app version were you using when you downloaded the PDF?"
+          },
+          {
+            "field": null,
+            "question": "The threshold of 20 items was mentioned. Did the item count need to be above 20 specifically, or does the problem start at some other count? Please confirm the exact count where it begins."
+          },
+          {
+            "field": null,
+            "question": "A second item was mentioned: a custom footer note on invoices, such as a thank you message or bank details. This is a feature request, not a bug. Create a separate ticket for it?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 3064,
+      "inputTokens": 2668,
+      "outputTokens": 413,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "MIXED-02",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Reports page takes about 15 seconds to load",
+        "description": "The reports page takes about 15 seconds to load for the reporter, which they feel is too slow. A second request, to download the report as Excel, was also mentioned.",
+        "bug": {
+          "stepsToReproduce": [],
+          "actualResult": "The reports page takes about 15 seconds to load.",
+          "expectedResult": "Not provided",
+          "environment": "Not provided"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "Which steps do you take to open the reports page?"
+          },
+          {
+            "field": "bug.expectedResult",
+            "question": "How long should the reports page take to load?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "Which browser, device or environment were you using?"
+          },
+          {
+            "field": null,
+            "question": "A second item was mentioned: download the report as Excel. Create a separate ticket?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 4103,
+      "inputTokens": 2585,
+      "outputTokens": 717,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "NOISY-01",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Invoice list search returns no results for full invoice number INB-0042 in Ledgerly 3.9",
+        "description": "In Ledgerly 3.9 on Firefox, searching the invoice list for the full invoice number INB-0042 returns no results. Searching by customer name works correctly. The reporter expects the search to show that invoice.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the invoice list",
+            "Type the full invoice number INB-0042 into the search box"
+          ],
+          "actualResult": "The search finds nothing and shows no results for invoice INB-0042.",
+          "expectedResult": "The search shows invoice INB-0042.",
+          "environment": "Ledgerly 3.9, Firefox. Operating system and Firefox version not provided."
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.environment",
+            "question": "What operating system and Firefox version are you using?"
+          },
+          {
+            "field": "bug.stepsToReproduce",
+            "question": "Did you press Enter or wait for the search to run after typing the invoice number?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 4914,
+      "inputTokens": 2733,
+      "outputTokens": 857,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    },
+    {
+      "scenarioId": "NOISY-02",
+      "run": 1,
+      "errorCode": null,
+      "errorDetail": null,
+      "ticket": {
+        "type": "Bug",
+        "language": "en",
+        "title": "Search results disappear after changing sort order",
+        "description": "On the search page, after typing a search and then changing the sort order, the search results disappear. Refreshing the page and searching again shows the same behaviour. The reporter is using Edge.",
+        "bug": {
+          "stepsToReproduce": [
+            "Open the search page",
+            "Type a search term",
+            "Change the sort order"
+          ],
+          "actualResult": "The search results disappear after the sort order is changed. The same happens after a page refresh and a new search.",
+          "expectedResult": "Not provided",
+          "environment": "Microsoft Edge (version not provided)"
+        },
+        "feature": null,
+        "missingInformation": [
+          {
+            "field": "bug.expectedResult",
+            "question": "What should happen to the search results after changing the sort order?"
+          },
+          {
+            "field": "bug.environment",
+            "question": "What is the Edge version and operating system you are using?"
+          },
+          {
+            "field": null,
+            "question": "Does the problem also happen in other browsers, or only in Edge?"
+          }
+        ]
+      },
+      "typeMatches": null,
+      "validationErrors": [],
+      "trapHits": [],
+      "durationMs": 2457,
+      "inputTokens": 2619,
+      "outputTokens": 312,
+      "attempts": 1,
+      "firstAttemptValid": true,
+      "succeeded": true
+    }
+  ]
+}
