@@ -6,6 +6,7 @@ import {
   getBoards,
   getIssueTypes,
   getParents,
+  getPriorities,
   login,
   logout,
   type CreatedIssue,
@@ -52,6 +53,8 @@ export function JiraPage(props: { ticket: EditableTicket; onBack: () => void }) 
   const [connection, setConnection] = useState<Connection>('checking')
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const [useApiKey, setUseApiKey] = useState(false)
+  const [apiKey, setApiKey] = useState('')
   const [boardQuery, setBoardQuery] = useState('')
   const [boards, setBoards] = useState<JiraBoard[]>([])
   const [boardId, setBoardId] = useState<number | null>(null)
@@ -60,6 +63,8 @@ export function JiraPage(props: { ticket: EditableTicket; onBack: () => void }) 
   const [parentKey, setParentKey] = useState('')
   const [issueTypes, setIssueTypes] = useState<IssueTypeChoices | null>(null)
   const [issueType, setIssueType] = useState('')
+  const [priorities, setPriorities] = useState<string[]>([])
+  const [priority, setPriority] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [created, setCreated] = useState<CreatedIssue | null>(null)
@@ -90,6 +95,25 @@ export function JiraPage(props: { ticket: EditableTicket; onBack: () => void }) 
       cancelled = true
     }
   }, [projectKey, type])
+
+  useEffect(() => {
+    if (connection !== 'connected') {
+      return
+    }
+    let cancelled = false
+    getPriorities()
+      .then((result) => {
+        if (!cancelled) {
+          setPriorities(result)
+        }
+      })
+      .catch(() => {
+        // Priority is optional; without the list the field is simply hidden.
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [connection])
 
   // Preselect the last used board once it shows up in the loaded list.
   useEffect(() => {
@@ -146,8 +170,9 @@ export function JiraPage(props: { ticket: EditableTicket; onBack: () => void }) 
     setBusy(true)
     setError(null)
     try {
-      await login(username, password)
+      await login(useApiKey ? { apiKey } : { username, password })
       setPassword('')
+      setApiKey('')
       await loadBoards('')
     } catch (failure) {
       fail(failure)
@@ -192,6 +217,7 @@ export function JiraPage(props: { ticket: EditableTicket; onBack: () => void }) 
           projectKey,
           parentKey: parentKey || null,
           issueType: needsIssueType ? issueType : null,
+          priority: priority || null,
         }),
       )
     } catch (failure) {
@@ -247,27 +273,43 @@ export function JiraPage(props: { ticket: EditableTicket; onBack: () => void }) 
           }}
         >
           <Typography variant="body2" color="text.secondary">
-            Log in to jd.eleks.com with your Jira username and password. They are kept only in an encrypted cookie in
-            this browser.
+            Log in to jd.eleks.com with your Jira {useApiKey ? 'API key' : 'username and password'}. It is kept only in
+            an encrypted cookie in this browser.
           </Typography>
-          <TextField
-            label="Username"
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
-            autoComplete="username"
-            required
-          />
-          <TextField
-            label="Password"
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            autoComplete="current-password"
-            required
-          />
-          <Stack direction="row">
+          {useApiKey ? (
+            <TextField
+              label="API key"
+              type="password"
+              value={apiKey}
+              onChange={(event) => setApiKey(event.target.value)}
+              autoComplete="off"
+              required
+            />
+          ) : (
+            <>
+              <TextField
+                label="Username"
+                value={username}
+                onChange={(event) => setUsername(event.target.value)}
+                autoComplete="username"
+                required
+              />
+              <TextField
+                label="Password"
+                type="password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                autoComplete="current-password"
+                required
+              />
+            </>
+          )}
+          <Stack direction="row" spacing={1}>
             <Button type="submit" variant="contained" disabled={busy}>
               {busy ? 'Connecting...' : 'Connect'}
+            </Button>
+            <Button variant="text" onClick={() => setUseApiKey(!useApiKey)}>
+              {useApiKey ? 'Use username and password' : 'Use API key'}
             </Button>
           </Stack>
         </Stack>
@@ -354,6 +396,23 @@ export function JiraPage(props: { ticket: EditableTicket; onBack: () => void }) 
             >
               <MenuItem value="">Select an issue type</MenuItem>
               {issueTypes.available.map((name) => (
+                <MenuItem key={name} value={name}>
+                  {name}
+                </MenuItem>
+              ))}
+            </TextField>
+          )}
+
+          {priorities.length > 0 && (
+            <TextField
+              select
+              label="Priority (optional)"
+              value={priority}
+              onChange={(event) => setPriority(event.target.value)}
+              slotProps={placeholderSelect}
+            >
+              <MenuItem value="">Jira default</MenuItem>
+              {priorities.map((name) => (
                 <MenuItem key={name} value={name}>
                   {name}
                 </MenuItem>

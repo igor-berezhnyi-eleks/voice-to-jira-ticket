@@ -3,7 +3,7 @@ using System.Text.Json.Nodes;
 namespace VoiceToJira.Api.Features.Jira;
 
 // ParentKey: the Epic (Jira Server "Epic Link" custom field) a Story is created under. LinkToKey: the Story a Bug is linked to after creation.
-public sealed record NewIssue(string ProjectKey, string IssueType, string Summary, string Description, string? ParentKey, string? LinkToKey);
+public sealed record NewIssue(string ProjectKey, string IssueType, string Summary, string Description, string? ParentKey, string? LinkToKey, string? Priority = null);
 
 public static class JiraPayloadBuilder
 {
@@ -17,6 +17,11 @@ public static class JiraPayloadBuilder
             ["summary"] = issue.Summary,
             ["description"] = issue.Description,
         };
+
+        if (issue.Priority is not null)
+        {
+            fields["priority"] = new JsonObject { ["name"] = issue.Priority };
+        }
 
         if (issue.ParentKey is not null && epicLinkField is not null)
         {
