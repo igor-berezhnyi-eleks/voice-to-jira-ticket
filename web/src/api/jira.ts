@@ -39,8 +39,8 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 
 const post = (body: unknown): RequestInit => ({ method: 'POST', body: JSON.stringify(body) })
 
-export const login = (username: string, password: string) =>
-  call<{ displayName: string }>('/api/jira/login', post({ username, password }))
+export const login = (credentials: { username: string; password: string } | { apiKey: string }) =>
+  call<{ displayName: string }>('/api/jira/login', post(credentials))
 
 export const logout = () => call<void>('/api/jira/logout', { method: 'POST' })
 
@@ -54,6 +54,8 @@ export const getParents = (projectKey: string, type: 'Bug' | 'Feature', q: strin
 export const getIssueTypes = (projectKey: string, type: 'Bug' | 'Feature') =>
   call<IssueTypeChoices>(`/api/jira/issue-types?projectKey=${encodeURIComponent(projectKey)}&type=${type}`)
 
+export const getPriorities = () => call<string[]>('/api/jira/priorities')
+
 export const createIssue = (issue: {
   type: 'Bug' | 'Feature'
   title: string
@@ -61,4 +63,5 @@ export const createIssue = (issue: {
   projectKey: string
   parentKey: string | null
   issueType: string | null
+  priority?: string | null
 }) => call<CreatedIssue>('/api/jira/issues', post(issue))

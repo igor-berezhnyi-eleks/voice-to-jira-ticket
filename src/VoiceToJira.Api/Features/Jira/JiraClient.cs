@@ -17,12 +17,12 @@ public sealed class JiraClient(HttpClient http, IOptions<JiraOptions> options)
     public async Task<string> GetDisplayNameAsync(JiraCredentials credentials, CancellationToken cancellationToken)
     {
         var me = await SendAsync(HttpMethod.Get, "rest/api/2/myself", credentials, null, cancellationToken);
-        return me?["displayName"]?.GetValue<string>() ?? credentials.Username;
+        return me?["displayName"]?.GetValue<string>() ?? (credentials.IsApiKey ? "Jira user" : credentials.Username);
     }
 
     public async Task<IReadOnlyList<JiraBoard>> GetBoardsAsync(JiraCredentials credentials, string? name, CancellationToken cancellationToken)
     {
-        var path = "rest/agile/1.0/board?maxResults=50" + (string.IsNullOrWhiteSpace(name) ? "" : $"&name={Uri.EscapeDataString(name)}");
+        var path = "rest/agile/1.0/board?maxResults=100" + (string.IsNullOrWhiteSpace(name) ? "" : $"&name={Uri.EscapeDataString(name)}");
         var result = await SendAsync(HttpMethod.Get, path, credentials, null, cancellationToken);
 
         var boards = new List<JiraBoard>();
@@ -91,6 +91,15 @@ public sealed class JiraClient(HttpClient http, IOptions<JiraOptions> options)
             .FirstOrDefault() ?? throw new JiraException(400, "This Jira has no \"Epic Link\" field, so the issue cannot be put under an Epic.");
     }
 
+    public async Task<IReadOnlyList<string>> GetPrioritiesAsync(JiraCredentials credentials, CancellationToken cancellationToken)
+    {
+        var priorities = await SendAsync(HttpMethod.Get, "rest/api/2/priority", credentials, null, cancellationToken);
+        return (priorities?.AsArray() ?? [])
+            .Select(priority => priority?["name"]?.GetValue<string>())
+            .OfType<string>()
+            .ToList();
+    }
+
     // Names of the project's issue types that can be created directly (no sub-tasks).
     public async Task<IReadOnlyList<string>> GetIssueTypesAsync(JiraCredentials credentials, string projectKey, CancellationToken cancellationToken)
     {
@@ -133,8 +142,10 @@ public sealed class JiraClient(HttpClient http, IOptions<JiraOptions> options)
         HttpMethod method, string path, JiraCredentials credentials, JsonNode? body, CancellationToken cancellationToken)
     {
         using var request = new HttpRequestMessage(method, new Uri($"{BaseUrl}/{path}"));
-        request.Headers.Authorization = new AuthenticationHeaderValue(
-            "Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes($"{credentials.Username}:{credentials.Password}")));
+        request.Headers.Authorization = credentials.IsApiKey
+            ? new AuthenticationHeaderValue("Bearer", credentials.Password)
+            : new AuthenticationHeaderValue(
+                "Basic", Convert.ToBase64String(Encoding.UTF8.GetBytes($"{credentials.Username}:{credentials.Password}")));
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         if (body is not null)
         {

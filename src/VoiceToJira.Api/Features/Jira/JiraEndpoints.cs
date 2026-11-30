@@ -8,11 +8,12 @@ public static class JiraEndpoints
     public static IEndpointRouteBuilder MapJiraEndpoints(this IEndpointRouteBuilder routes)
     {
         var jira = routes.MapGroup("/jira");
-        jira.MapPost("/login", LoginAsync).WithName("JiraLogin").WithSummary("Check the user's Jira username + password and keep them in an encrypted cookie.");
+        jira.MapPost("/login", LoginAsync).WithName("JiraLogin").WithSummary("Check the user's Jira username + password, or API key, and keep them in an encrypted cookie.");
         jira.MapPost("/logout", Logout).WithName("JiraLogout");
         jira.MapGet("/boards", BoardsAsync).WithName("JiraBoards");
         jira.MapGet("/parents", ParentsAsync).WithName("JiraParents").WithSummary("Epics (Feature) or Stories (Bug) of a project.");
         jira.MapGet("/issue-types", IssueTypesAsync).WithName("JiraIssueTypes").WithSummary("Issue types of a project and the one matching the Bug/Feature mapping.");
+        jira.MapGet("/priorities", PrioritiesAsync).WithName("JiraPriorities").WithSummary("Priority names defined in Jira, highest first.");
         jira.MapPost("/issues", CreateIssueAsync).WithName("JiraCreateIssue");
         return routes;
     }
@@ -20,17 +21,21 @@ public static class JiraEndpoints
     private static async Task<IResult> LoginAsync(
         LoginRequest request, JiraClient client, JiraSession session, HttpContext context, CancellationToken cancellationToken)
     {
+        var apiKey = request.ApiKey?.Trim() ?? string.Empty;
         var username = request.Username?.Trim() ?? string.Empty;
         var password = request.Password ?? string.Empty;
         var errors = new Dictionary<string, string[]>();
-        if (username.Length == 0)
+        if (apiKey.Length == 0)
         {
-            errors["username"] = ["The username is empty."];
-        }
+            if (username.Length == 0)
+            {
+                errors["username"] = ["The username is empty."];
+            }
 
-        if (password.Length == 0)
-        {
-            errors["password"] = ["The password is empty."];
+            if (password.Length == 0)
+            {
+                errors["password"] = ["The password is empty."];
+            }
         }
 
         if (errors.Count > 0)
@@ -38,7 +43,7 @@ public static class JiraEndpoints
             return TypedResults.ValidationProblem(errors);
         }
 
-        var credentials = new JiraCredentials(username, password);
+        var credentials = apiKey.Length > 0 ? new JiraCredentials(string.Empty, apiKey, IsApiKey: true) : new JiraCredentials(username, password);
         try
         {
             var name = await client.GetDisplayNameAsync(credentials, cancellationToken);
@@ -48,7 +53,7 @@ public static class JiraEndpoints
         catch (JiraException ex)
         {
             return ex.StatusCode is 401 or 403
-                ? TypedResults.Problem(title: "Jira login failed.", detail: "Jira rejected the username or password.", statusCode: StatusCodes.Status401Unauthorized)
+                ? TypedResults.Problem(title: "Jira login failed.", detail: credentials.IsApiKey ? "Jira rejected the API key." : "Jira rejected the username or password.", statusCode: StatusCodes.Status401Unauthorized)
                 : Failure(ex);
         }
     }
@@ -102,6 +107,9 @@ public static class JiraEndpoints
         });
     }
 
+    private static Task<IResult> PrioritiesAsync(JiraClient client, JiraSession session, HttpContext context, CancellationToken cancellationToken) =>
+        WithJiraAsync(session, context, async credentials => TypedResults.Ok(await client.GetPrioritiesAsync(credentials, cancellationToken)));
+
     private static Task<IResult> CreateIssueAsync(
         CreateIssueRequest request, JiraClient client, JiraSession session, IOptions<JiraOptions> options, ILogger<JiraClient> logger,
         HttpContext context, CancellationToken cancellationToken)
@@ -140,12 +148,13 @@ public static class JiraEndpoints
             request.Title!.Trim(),
             request.Description!,
             isFeature ? parentKey : null,
-            isFeature ? null : parentKey);
+            isFeature ? null : parentKey,
+            string.IsNullOrWhiteSpace(request.Priority) ? null : request.Priority.Trim());
 
         return WithJiraAsync(session, context, async credentials =>
         {
             var created = await client.CreateIssueAsync(credentials, issue, cancellationToken);
-            logger.LogInformation("Jira issue {Key} created by {Username}.", created.Key, credentials.Username);
+            logger.LogInformation("Jira issue {Key} created by {Username}.", created.Key, credentials.IsApiKey ? "API key" : credentials.Username);
             return TypedResults.Ok(created);
         });
     }
