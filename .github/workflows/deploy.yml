@@ -17,13 +17,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Secrets live outside the workspace: checkout wipes untracked files, including .env.
+      # The API key comes from the GitHub secret; compose substitutes it into docker-compose.yml.
       # --force-recreate: compose does not notice changes to the bind-mounted Caddyfile.
       - name: Build and start
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: >
           docker compose -p voice-to-jira
           -f docker-compose.yml -f docker-compose.prod.yml
-          --env-file /opt/voice-to-jira/.env
           up -d --build --force-recreate --remove-orphans
 
       - name: Health check
